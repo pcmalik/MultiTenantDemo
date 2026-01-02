@@ -1,23 +1,11 @@
-using Microsoft.EntityFrameworkCore;
 using MultiTenantDemo;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Add Services
+// Add Services
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-
-builder.Services.AddMultiTenantSwagger();
-
-// 2. Register HttpContextAccessor (Required for TenantService)
-builder.Services.AddHttpContextAccessor();
-
-// 3. Register our Tenant Service
-builder.Services.AddScoped<ITenantService, TenantService>();
-
-// 4. Register DbContext
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddMultiTenantInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
